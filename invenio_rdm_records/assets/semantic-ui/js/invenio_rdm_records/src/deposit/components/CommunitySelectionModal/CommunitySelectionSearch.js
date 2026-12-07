@@ -20,6 +20,7 @@ import {
 import { Grid, Menu, Modal } from "semantic-ui-react";
 import { CommunityListItem } from "./CommunityListItem";
 import PropTypes from "prop-types";
+import { CommunityType } from "@js/invenio_communities";
 
 export class CommunitySelectionSearch extends Component {
   constructor(props) {
@@ -47,6 +48,7 @@ export class CommunitySelectionSearch extends Component {
       apiConfigs: { allCommunities, myCommunities },
       record,
       isInitialSubmission,
+      communityType,
       CommunityListItem,
       pagination,
       myCommunitiesEnabled,
@@ -115,7 +117,7 @@ export class CommunitySelectionSearch extends Component {
                         id="my-communities-tab"
                         aria-selected={selectedAppId === myCommunities.appId}
                         aria-controls={myCommunities.appId}
-                        name="My communities"
+                        name={`My ${communityType.getPlural()}`}
                         active={selectedAppId === myCommunities.appId}
                         onClick={() =>
                           this.setState({
@@ -123,7 +125,7 @@ export class CommunitySelectionSearch extends Component {
                           })
                         }
                       >
-                        {i18next.t("My communities")}
+                        {i18next.t(`My ${communityType.getPlural()}`)}
                       </Menu.Item>
                     </Menu>
                   </Grid.Column>
@@ -190,6 +192,7 @@ CommunitySelectionSearch.propTypes = {
   }),
   record: PropTypes.object,
   isInitialSubmission: PropTypes.bool,
+  communityType: PropTypes.instanceOf(CommunityType),
   CommunityListItem: PropTypes.elementType,
   pagination: PropTypes.bool,
   myCommunitiesEnabled: PropTypes.bool,
@@ -198,6 +201,7 @@ CommunitySelectionSearch.propTypes = {
 };
 
 CommunitySelectionSearch.defaultProps = {
+  communityType: new CommunityType(),
   isInitialSubmission: true,
   pagination: true,
   myCommunitiesEnabled: true,

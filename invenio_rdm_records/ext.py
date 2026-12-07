@@ -31,6 +31,10 @@ from .resources import (
     RDMCollectionsResourceConfig,
     RDMCommunityRecordsResource,
     RDMCommunityRecordsResourceConfig,
+    RDMPersonRecordsResource,
+    RDMPersonRecordsResourceConfig,
+    RDMOrganizationRecordsResource,
+    RDMOrganizationRecordsResourceConfig,
     RDMDraftFilesResourceConfig,
     RDMGrantGroupAccessResourceConfig,
     RDMGrantsAccessResource,
@@ -54,6 +58,8 @@ from .services import (
     CommunityRecordsService,
     IIIFService,
     RDMCommunityRecordsConfig,
+    RDMPersonRecordsConfig,
+    RDMOrganizationRecordsConfig,
     RDMFileDraftServiceConfig,
     RDMFileRecordServiceConfig,
     RDMRecordCommunitiesConfig,
@@ -156,6 +162,8 @@ class InvenioRDMRecords(object):
             oaipmh_server = OAIPMHServerServiceConfig
             record_communities = RDMRecordCommunitiesConfig.build(app)
             community_records = RDMCommunityRecordsConfig.build(app)
+            person_records = RDMPersonRecordsConfig.build(app)
+            organization_records = RDMOrganizationRecordsConfig.build(app)
             record_requests = RDMRecordRequestsConfig.build(app)
 
         return ServiceConfigs
@@ -192,6 +200,14 @@ class InvenioRDMRecords(object):
 
         self.community_records_service = CommunityRecordsService(
             config=service_configs.community_records,
+        )
+
+        self.person_records_service = CommunityRecordsService(
+            config=service_configs.person_records,
+        )
+
+        self.organization_records_service = CommunityRecordsService(
+            config=service_configs.organization_records,
         )
 
         self.community_inclusion_service = CommunityInclusionService()
@@ -275,6 +291,16 @@ class InvenioRDMRecords(object):
         self.community_records_resource = RDMCommunityRecordsResource(
             service=self.community_records_service,
             config=RDMCommunityRecordsResourceConfig.build(app),
+        )
+
+        self.person_records_resource = RDMPersonRecordsResource(
+            service=self.person_records_service,
+            config=RDMPersonRecordsResourceConfig.build(app),
+        )
+
+        self.organization_records_resource = RDMOrganizationRecordsResource(
+            service=self.organization_records_service,
+            config=RDMOrganizationRecordsResourceConfig.build(app),
         )
 
         # OAI-PMH

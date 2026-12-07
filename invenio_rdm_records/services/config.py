@@ -840,6 +840,10 @@ class RDMRecordServiceConfig(RecordServiceConfig, ConfiguratorMixin):
             "records.file_modification", when=is_published
         ),
         "quota_increase": RecordEndpointLink("records.quota_increase"),
+        "persons": RecordEndpointLink("record_communities.search_persons"),
+        "persons-suggestions": RecordEndpointLink("record_communities.get_persons_suggestions"),
+        "organizations": RecordEndpointLink("record_communities.search_organizations"),
+        "organizations-suggestions": RecordEndpointLink("record_communities.get_organizations_suggestions"),
         # Requests
         # Unfortunately `record_pid`` was used in `RDMRecordRequestsResourceConfig``
         # instead of `pid_value`, so we have to pass a bespoke vars func
@@ -912,6 +916,86 @@ class RDMCommunityRecordsConfig(BaseRecordServiceConfig, ConfiguratorMixin):
 
     links_search_community_records = pagination_endpoint_links(
         "community-records.search", params=["pid_value"]
+    )
+
+    links_item = RDMRecordServiceConfig.links_item
+
+
+class RDMPersonRecordsConfig(BaseRecordServiceConfig, ConfiguratorMixin):
+    """Person records service config."""
+
+    service_id = "person-records"
+    record_cls = FromConfig("RDM_RECORD_CLS", default=RDMRecord)
+    community_cls = Community
+    permission_policy_cls = FromConfig(
+        "RDM_PERMISSION_POLICY", default=RDMRecordPermissionPolicy, import_string=True
+    )
+
+    # Search configuration
+    search = FromConfigSearchOptions(
+        "RDM_SEARCH",
+        "RDM_SORT_OPTIONS",
+        "RDM_FACETS",
+        search_option_cls=RDMCommunityRecordSearchOptions,
+        search_option_cls_key="RDM_COMMUNITY_RECORD_SEARCH_OPTIONS_CLS",
+    )
+    search_versions = FromConfigSearchOptions(
+        "RDM_SEARCH_VERSIONING",
+        "RDM_SORT_OPTIONS",
+        "RDM_FACETS",
+        search_option_cls=RDMSearchVersionsOptions,
+    )
+
+    # Service schemas
+    community_record_schema = CommunityRecordsSchema
+    schema = RDMRecordSchema
+
+    # Max n. records that can be removed at once
+    max_number_of_removals = 10
+    max_number_of_additions = 10
+
+    links_search_community_records = pagination_endpoint_links(
+        "person-records.search", params=["pid_value"]
+    )
+
+    links_item = RDMRecordServiceConfig.links_item
+
+
+class RDMOrganizationRecordsConfig(BaseRecordServiceConfig, ConfiguratorMixin):
+    """Organization records service config."""
+
+    service_id = "organization-records"
+    record_cls = FromConfig("RDM_RECORD_CLS", default=RDMRecord)
+    community_cls = Community
+    permission_policy_cls = FromConfig(
+        "RDM_PERMISSION_POLICY", default=RDMRecordPermissionPolicy, import_string=True
+    )
+
+    # Search configuration
+    search = FromConfigSearchOptions(
+        "RDM_SEARCH",
+        "RDM_SORT_OPTIONS",
+        "RDM_FACETS",
+        search_option_cls=RDMCommunityRecordSearchOptions,
+        search_option_cls_key="RDM_COMMUNITY_RECORD_SEARCH_OPTIONS_CLS",
+    )
+    search_versions = FromConfigSearchOptions(
+        "RDM_SEARCH_VERSIONING",
+        "RDM_SORT_OPTIONS",
+        "RDM_FACETS",
+        search_option_cls=RDMSearchVersionsOptions,
+    )
+
+    # Service schemas
+    community_record_schema = CommunityRecordsSchema
+    schema = RDMRecordSchema
+
+    # Max n. records that can be removed at once
+    max_number_of_removals = 10
+    max_number_of_additions = 10
+
+    links_search_community_records = pagination_endpoint_links(
+        "organization-records.search", params=["pid_value"]
     )
 
     links_item = RDMRecordServiceConfig.links_item

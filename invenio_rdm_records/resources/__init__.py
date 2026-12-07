@@ -16,6 +16,8 @@ from .config import (
     RDMRecordFilesResourceConfig,
     RDMRecordRequestsResourceConfig,
     RDMRecordResourceConfig,
+    RDMPersonRecordsResourceConfig,
+    RDMOrganizationRecordsResourceConfig,
 )
 from .iiif import IIIFResource, IIIFResourceConfig
 from .resources import (
@@ -25,6 +27,8 @@ from .resources import (
     RDMParentRecordLinksResource,
     RDMRecordRequestsResource,
     RDMRecordResource,
+    RDMPersonRecordsResource,
+    RDMOrganizationRecordsResource,
 )
 
 __all__ = (
@@ -33,6 +37,10 @@ __all__ = (
     "IIIFResourceConfig",
     "RDMCommunityRecordsResource",
     "RDMCommunityRecordsResourceConfig",
+    "RDMPersonRecordsResource",
+    "RDMPersonRecordsResourceConfig",
+    "RDMOrganizationRecordsResource",
+    "RDMOrganizationRecordsResourceConfig",
     "RDMDraftFilesResourceConfig",
     "RDMParentGrantsResource",
     "RDMGrantsAccessResource",

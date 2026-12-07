@@ -590,6 +590,32 @@ class RDMCommunityRecordsResourceConfig(RecordResourceConfig, ConfiguratorMixin)
     )
 
 
+class RDMPersonRecordsResourceConfig(RecordResourceConfig, ConfiguratorMixin):
+    """Person's records resource config."""
+
+    blueprint_name = "person-records"
+    url_prefix = "/persons"
+    routes = {"list-persons": "/<pid_value>/records"}
+
+    response_handlers = FromConfig(
+        "RDM_RECORDS_SERIALIZERS",
+        default=record_serializers,
+    )
+
+
+class RDMOrganizationRecordsResourceConfig(RecordResourceConfig, ConfiguratorMixin):
+    """Organization's records resource config."""
+
+    blueprint_name = "organization-records"
+    url_prefix = "/organizations"
+    routes = {"list-organizations": "/<pid_value>/records"}
+
+    response_handlers = FromConfig(
+        "RDM_RECORDS_SERIALIZERS",
+        default=record_serializers,
+    )
+
+
 class RDMRecordCommunitiesResourceConfig(CommunityResourceConfig, ConfiguratorMixin):
     """Record communities resource config."""
 
@@ -597,7 +623,11 @@ class RDMRecordCommunitiesResourceConfig(CommunityResourceConfig, ConfiguratorMi
     url_prefix = "/records"
     routes = {
         "list": "/<pid_value>/communities",
+        "list-persons": "/<pid_value>/persons",
+        "list-organizations": "/<pid_value>/organizations",
         "suggestions": "/<pid_value>/communities-suggestions",
+        "persons-suggestions": "/<pid_value>/persons-suggestions",
+        "organizations-suggestions": "/<pid_value>/organizations-suggestions",
     }
 
     request_extra_args = {

@@ -10,10 +10,12 @@ from .config import (
     RDMCommunityRecordsConfig,
     RDMFileDraftServiceConfig,
     RDMFileRecordServiceConfig,
+    RDMOrganizationRecordsConfig,
     RDMRecordCommunitiesConfig,
     RDMRecordMediaFilesServiceConfig,
     RDMRecordRequestsConfig,
     RDMRecordServiceConfig,
+    RDMPersonRecordsConfig,
 )
 from .iiif import IIIFService
 from .permissions import RDMRecordPermissionPolicy
@@ -30,6 +32,8 @@ __all__ = (
     "RecordAccessService",
     "RDMRecordCommunitiesConfig",
     "RDMCommunityRecordsConfig",
+    "RDMPersonRecordsConfig",
+    "RDMOrganizationRecordsConfig",
     "CommunityRecordsService",
     "RDMRecordRequestsConfig",
     "RecordRequestsService",

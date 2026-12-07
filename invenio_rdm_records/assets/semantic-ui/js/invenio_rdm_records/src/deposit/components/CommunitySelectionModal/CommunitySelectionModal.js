@@ -11,6 +11,7 @@ import { Header, Modal, Button } from "semantic-ui-react";
 import { CommunityContext } from "./CommunityContext";
 import { CommunitySelectionSearch } from "./CommunitySelectionSearch";
 import _isEmpty from "lodash/isEmpty";
+import { CommunityType } from "@js/invenio_communities";
 
 export class CommunitySelectionModalComponent extends Component {
   constructor(props) {
@@ -70,6 +71,7 @@ export class CommunitySelectionModalComponent extends Component {
       record,
       isInitialSubmission,
       overriddenComponents,
+      communityType,
     } = this.props;
 
     return (
@@ -99,6 +101,7 @@ export class CommunitySelectionModalComponent extends Component {
             record={record}
             isInitialSubmission={isInitialSubmission}
             overriddenComponents={overriddenComponents}
+            communityType={communityType}
           />
 
           {extraContentComponents && (
@@ -129,9 +132,11 @@ CommunitySelectionModalComponent.propTypes = {
   record: PropTypes.object,
   isInitialSubmission: PropTypes.bool,
   overriddenComponents: PropTypes.object,
+  communityType: PropTypes.instanceOf(CommunityType),
 };
 
 CommunitySelectionModalComponent.defaultProps = {
+  communityType: new CommunityType(),
   chosenCommunity: undefined,
   extraContentComponents: undefined,
   modalHeader: i18next.t("Select a community"),
