@@ -9,8 +9,9 @@ import { connect } from "react-redux";
 import { Button, Grid, Icon, Popup } from "semantic-ui-react";
 import { DepositStatus } from "../../state/reducers/deposit";
 import PropTypes from "prop-types";
+import { CommunityType } from "@js/invenio_communities";
 
-const getStatus = (depositStatus, requireDeletionForDeclinedDraft) => {
+const getStatus = (depositStatus, requireDeletionForDeclinedDraft, type) => {
   switch (depositStatus) {
     case DepositStatus.IN_REVIEW:
       return {
@@ -26,10 +27,12 @@ const getStatus = (depositStatus, requireDeletionForDeclinedDraft) => {
         title: i18next.t("Declined"),
         message: requireDeletionForDeclinedDraft
           ? i18next.t(
-              "The request to submit this upload to the community was declined. Please discard this version and create a new one with the feedback from the review."
+              "The request to submit this upload to the {{- type}} was declined. Please discard this version and create a new one with the feedback from the review.",
+              { type }
             )
           : i18next.t(
-              "The request to submit this upload to the community was declined."
+              "The request to submit this upload to the {{- type}} was declined.",
+              { type }
             ),
       };
     case DepositStatus.EXPIRED:
@@ -37,7 +40,8 @@ const getStatus = (depositStatus, requireDeletionForDeclinedDraft) => {
         color: "expired",
         title: i18next.t("Expired"),
         message: i18next.t(
-          "The request to submit this upload to the community has expired."
+          "The request to submit this upload to the {{- type}} has expired.",
+          { type }
         ),
       };
     case DepositStatus.PUBLISHED:
@@ -85,8 +89,10 @@ const DepositStatusBoxComponent = ({
   depositReview,
   depositStatus,
   requireDeletionForDeclinedDraft,
+  community,
 }) => {
-  const status = getStatus(depositStatus, requireDeletionForDeclinedDraft);
+  const type = new CommunityType(community?.metadata?.type?.id).getLabel();
+  const status = getStatus(depositStatus, requireDeletionForDeclinedDraft, type);
   if (!status) {
     throw new Error("Status is undefined");
   }
@@ -127,10 +133,12 @@ DepositStatusBoxComponent.propTypes = {
   depositReview: PropTypes.bool,
   depositStatus: PropTypes.string.isRequired,
   requireDeletionForDeclinedDraft: PropTypes.bool.isRequired,
+  community: PropTypes.object,
 };
 
 DepositStatusBoxComponent.defaultProps = {
   depositReview: undefined,
+  community: undefined,
 };
 
 const mapStateToProps = (state) => ({
@@ -140,6 +148,7 @@ const mapStateToProps = (state) => ({
     (state.deposit.record.parent.review ?? state.deposit.record.review),
   requireDeletionForDeclinedDraft:
     state.deposit.editorState.ui.requireDeletionForDeclinedDraft,
+  community: state.deposit.editorState.selectedCommunity,
 });
 
 export const DepositStatusBox = connect(

@@ -117,7 +117,7 @@ export class CommunitySelectionSearch extends Component {
                         id="my-communities-tab"
                         aria-selected={selectedAppId === myCommunities.appId}
                         aria-controls={myCommunities.appId}
-                        name={`My ${communityType.getPlural()}`}
+                        name={`My ${communityType.getPluralLabel()}`}
                         active={selectedAppId === myCommunities.appId}
                         onClick={() =>
                           this.setState({
@@ -125,7 +125,9 @@ export class CommunitySelectionSearch extends Component {
                           })
                         }
                       >
-                        {i18next.t(`My ${communityType.getPlural()}`)}
+                        {i18next.t("My {{- types}}", {
+                          types: communityType.getPluralLabel(),
+                        })}
                       </Menu.Item>
                     </Menu>
                   </Grid.Column>

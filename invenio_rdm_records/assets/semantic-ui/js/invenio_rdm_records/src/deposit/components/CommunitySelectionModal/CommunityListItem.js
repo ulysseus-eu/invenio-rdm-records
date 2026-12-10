@@ -11,6 +11,7 @@ import PropTypes from "prop-types";
 import React, { useContext } from "react";
 import { Button, Icon, Label } from "semantic-ui-react";
 import { CommunityCompactItem } from "@js/invenio_communities/community";
+import { CommunityType } from "@js/invenio_communities";
 import { CommunityContext } from "./CommunityContext";
 import { InvenioPopup } from "react-invenio-forms";
 
@@ -31,6 +32,7 @@ export const CommunityListItem = ({ result, record, isInitialSubmission }) => {
   const hasTheme = get(result, "theme.enabled");
   const dedicatedUpload = isInitialSubmission && hasTheme;
   const isDisabled = invalidPermissionLevel || dedicatedUpload || !canSubmitRecord;
+  const type = new CommunityType(metadata.type?.id).getLabel();
   const actions = (
     <>
       {invalidPermissionLevel && (
@@ -42,7 +44,8 @@ export const CommunityListItem = ({ result, record, isInitialSubmission }) => {
           }
           ariaLabel={i18next.t("Community inclusion information")}
           content={i18next.t(
-            "Submission to this community is only allowed if the record is restricted."
+            "Submission to this {{- type}} is only allowed if the record is restricted.",
+            { type }
           )}
         />
       )}
@@ -54,10 +57,12 @@ export const CommunityListItem = ({ result, record, isInitialSubmission }) => {
             <Icon className="mb-5" color="grey" name="question circle outline" />
           }
           ariaLabel={i18next.t(
-            "Submission to this community is only allowed to community members."
+            "Submission to this {{- type}} is only allowed to community members.",
+            { type }
           )}
           content={i18next.t(
-            "Submission to this community is only allowed to community members."
+            "Submission to this {{- type}} is only allowed to community members.",
+            { type }
           )}
         />
       )}
@@ -71,11 +76,12 @@ export const CommunityListItem = ({ result, record, isInitialSubmission }) => {
             }
             ariaLabel={i18next.t("Community submission conditions information")}
             content={i18next.t(
-              "Submission to this community is only allowed by dedicated upload form. Use the button to jump to the form."
+              "Submission to this {{- type}} is only allowed by dedicated upload form. Use the button to jump to the form.",
+              { type }
             )}
           />
           <Button size="tiny" as="a" href={`/communities/${result.slug}`}>
-            {i18next.t("Go to the community")}
+            {i18next.t("Go to the {{- type}}", { type })}
           </Button>
         </>
       )}

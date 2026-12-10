@@ -5,6 +5,7 @@
  */
 
 import { i18next } from "@translations/invenio_rdm_records/i18next";
+import { CommunityType } from "@js/invenio_communities";
 import { connect as connectFormik } from "formik";
 import _get from "lodash/get";
 import _omit from "lodash/omit";
@@ -108,7 +109,9 @@ class SubmitReviewButtonComponent extends Component {
       ? i18next.t("Submitted for review")
       : i18next.t("Submit for review");
     const buttonLbl = directPublish
-      ? i18next.t("Publish to community")
+      ? i18next.t("Publish to {{- type}}", {
+          type: new CommunityType(community?.metadata?.type?.id).getLabel(),
+        })
       : btnLblSubmitReview;
 
     return (

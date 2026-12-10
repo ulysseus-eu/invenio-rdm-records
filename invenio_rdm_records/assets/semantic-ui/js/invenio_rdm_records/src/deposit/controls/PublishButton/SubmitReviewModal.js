@@ -4,6 +4,7 @@
  */
 
 import { i18next } from "@translations/invenio_rdm_records/i18next";
+import { CommunityType } from "@js/invenio_communities";
 import { Formik } from "formik";
 import Overridable from "react-overridable";
 import PropTypes from "prop-types";
@@ -77,7 +78,7 @@ class SubmitReviewModalComponent extends Component {
     return baseSchema;
   };
 
-  getModalContent = (record, directPublish, communityTitle) => {
+  getModalContent = (record, directPublish, communityTitle, type = "community") => {
     const modalContent = {
       headerTitle: i18next.t("Submit for review"),
       msgWarningTitle: i18next.t(
@@ -107,15 +108,17 @@ class SubmitReviewModalComponent extends Component {
     };
 
     if (record?.is_published) {
-      modalContent["headerTitle"] = i18next.t("Submit to community");
+      modalContent["headerTitle"] = i18next.t("Submit to {{- type}}", { type });
       modalContent["msgWarningTitle"] = i18next.t(
-        "Before submitting to community, please read and check the following:"
+        "Before submitting to {{- type}}, please read and check the following:",
+        { type }
       );
-      modalContent["submitBtnLbl"] = i18next.t("Submit to community");
+      modalContent["submitBtnLbl"] = i18next.t("Submit to {{- type}}", { type });
     } else if (directPublish) {
-      modalContent["headerTitle"] = i18next.t("Publish to community");
+      modalContent["headerTitle"] = i18next.t("Publish to {{- type}}", { type });
       modalContent["msgWarningTitle"] = i18next.t(
-        "Before publishing to the community, please read and check the following:"
+        "Before publishing to the {{- type}}, please read and check the following:",
+        { type }
       );
       modalContent["acceptAfterPublishRecordText"] = (
         <>
@@ -131,7 +134,9 @@ class SubmitReviewModalComponent extends Component {
           )}
         </>
       );
-      modalContent["submitBtnLbl"] = i18next.t("Publish record to community");
+      modalContent["submitBtnLbl"] = i18next.t("Publish record to {{- type}}", {
+        type,
+      });
     }
 
     return modalContent;
@@ -160,7 +165,13 @@ class SubmitReviewModalComponent extends Component {
     } = this.props;
 
     const communityTitle = community.metadata.title;
-    const modalContent = this.getModalContent(record, directPublish, communityTitle);
+    const type = new CommunityType(community.metadata.type?.id).getLabel();
+    const modalContent = this.getModalContent(
+      record,
+      directPublish,
+      communityTitle,
+      type
+    );
 
     return (
       <Formik
